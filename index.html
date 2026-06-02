@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijay Satya Prakash · Bombay Musk · Chief of Staff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+/* ==============================
+   CSS CUSTOM PROPERTIES
+   ============================== */
+:root {
+  --bg:          #0A0806;
+  --gold:        #B08D3E;
+  --gold-light:  #D4A847;
+  --gold-dim:    rgba(176,141,62,0.2);
+  --gold-mid:    rgba(176,141,62,0.5);
+  --stone:       #7A746C;
+  --warm-white:  #FAF7F2;
+  --card-bg:     rgba(14,11,7,0.72);
+  --border:      rgba(176,141,62,0.2);
+  --border-hover:rgba(176,141,62,0.5);
+  --nav-h:       68px;
+  --ease-out:    cubic-bezier(0.22,1,0.36,1);
+}
+
+/* ==============================
+   RESET & BASE
+   ============================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--bg);
+}
+html::-webkit-scrollbar { width: 4px; }
+html::-webkit-scrollbar-track { background: var(--bg); }
+html::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+body {
+  background: var(--bg);
+  color: var(--warm-white);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ==============================
+   GRAIN OVERLAY
+   ============================== */
+#grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* ==============================
+   GOLD LEFT SPINE
+   ============================== */
+#spine {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent 0%, var(--gold) 15%, var(--gold) 85%, transparent 100%);
+  z-index: 8000;
+  opacity: 0.75;
+}
+
+/* ==============================
+   CUSTOM CURSOR
+   ============================== */
+#cursor {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: left 0.12s ease, top 0.12s ease, transform 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 0 8px rgba(176,141,62,0.5);
+  mix-blend-mode: screen;
+}
+#cursor.hover { transform: translate(-50%,-50%) scale(2.2); opacity: 0.6; }
+
+/* ==============================
+   THREE.JS CANVAS
+   ============================== */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ==============================
+   NAVIGATION
+   ============================== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 7000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 52px 0 28px;
+  background: transparent;
+  transition: background 0.4s ease, backdrop-filter 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(10,8,6,0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(176,141,62,0.1);
+}
+.nav-brand {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.nav-links a:hover { color: var(--gold-light); }
+
+/* ==============================
+   SECTION SHARED
+   ============================== */
+section { position: relative; z-index: 10; }
+
+.section-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* Scroll-reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ==============================
+   SECTION 1 — HERO
+   ============================== */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 88px;
+}
+.hero-content {
+  max-width: 520px;
+  position: relative;
+  z-index: 10;
+}
+.hero-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 0.3s forwards;
+}
+.hero-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(44px, 5.5vw, 64px);
+  line-height: 1.12;
+  color: var(--warm-white);
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.55s forwards;
+}
+.hero-rule {
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  margin-top: 28px;
+  animation: expandRule 0.7s var(--ease-out) 1.2s forwards;
+}
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--stone);
+  margin-top: 20px;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 1.0s forwards;
+}
+.scroll-indicator {
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeIn 1s ease 2s forwards;
+  z-index: 10;
+}
+.scroll-indicator span {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 8px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.scroll-arrow {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+/* ==============================
+   SECTION 2 — WHAT I SEE
+   ============================== */
+#what-i-see {
+  padding: 120px 88px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(32px, 3.5vw, 42px);
+  color: var(--warm-white);
+  margin-bottom: 28px;
+  line-height: 1.2;
+}
+.section-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.9;
+  color: rgba(250,247,242,0.72);
+  max-width: 600px;
+  margin-bottom: 60px;
+}
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.insight-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 32px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.insight-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(176,141,62,0.06);
+}
+.card-number {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 16px;
+}
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--warm-white);
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+.card-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: rgba(250,247,242,0.62);
+}
+.card-divider {
+  width: 32px;
+  height: 1px;
+  background: rgba(176,141,62,0.35);
+  margin: 14px 0;
+}
+
+/* ==============================
+   SECTION 3 — MY ROLE
+   ============================== */
+#my-role {
+  background: rgba(8,6,4,0.6);
+  border-top: 1px solid rgba(176,141,62,0.1);
+  border-bottom: 1px solid rgba(176,141,62,0.1);
+  padding: 120px 88px;
+}
+.role-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  align-items: start;
+}
+.role-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-bottom: 48px;
+}
+.role-row {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.role-bullet {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  margin-top: 7px;
+  box-shadow: 0 0 8px rgba(176,141,62,0.4);
+}
+.role-row-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--warm-white);
+  display: block;
+  margin-bottom: 4px;
+}
+.role-row-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: rgba(250,247,242,0.58);
+}
+.pull-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--gold-light);
+  text-align: center;
+  padding: 0 20px;
+  position: relative;
+  margin-top: 20px;
+}
+.pull-quote::before, .pull-quote::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: rgba(176,141,62,0.3);
+  margin: 16px auto;
+}
+
+/* ==============================
+   SECTION 4 — 90 DAYS
+   ============================== */
+#ninety-days {
+  padding: 120px 88px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.days-panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  position: relative;
+  margin-top: 56px;
+}
+.days-connector {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), var(--gold), transparent);
+  opacity: 0.4;
+}
+.day-panel {
+  padding: 40px 32px 36px;
+  border-right: 1px solid rgba(176,141,62,0.12);
+  position: relative;
+}
+.day-panel:last-child { border-right: none; }
+.day-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  position: absolute;
+  top: -4px;
+  left: 32px;
+  box-shadow: 0 0 10px rgba(176,141,62,0.5);
+}
+.day-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 16px;
+  margin-top: 24px;
+}
+.day-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--warm-white);
+  margin-bottom: 14px;
+  line-height: 1.25;
+}
+.day-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 1.82;
+  color: rgba(250,247,242,0.6);
+}
+
+/* ==============================
+   SECTION 5 — DECLARATION
+   ============================== */
+#declaration {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+.decl-top-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-dim), var(--gold-dim), transparent);
+  position: absolute;
+  top: 0;
+}
+.decl-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+}
+.decl-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(34px, 4.5vw, 52px);
+  color: var(--warm-white);
+  line-height: 1.2;
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+.decl-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--stone);
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+.decl-rule {
+  width: 60px;
+  height: 1px;
+  background: rgba(176,141,62,0.4);
+  margin: 0 auto 44px;
+}
+.contact-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--warm-white);
+  display: block;
+  margin-bottom: 12px;
+}
+.contact-detail {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+  display: block;
+  line-height: 2.1;
+}
+.sig-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin: 28px auto 0;
+  animation: pulse 2.5s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(176,141,62,0.4);
+}
+.footer-note {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 200;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(122,116,108,0.45);
+  margin-top: 52px;
+}
+
+/* ==============================
+   KEYFRAMES
+   ============================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+@keyframes expandRule {
+  to { width: 60px; }
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: scaleY(1); }
+  50%       { transform: scaleY(0.55); }
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(176,141,62,0.5); }
+  70%  { box-shadow: 0 0 0 12px rgba(176,141,62,0); }
+  100% { box-shadow: 0 0 0 0 rgba(176,141,62,0); }
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+@media (max-width: 900px) {
+  #hero { padding: 0 0 0 40px; }
+  #what-i-see, #my-role, #ninety-days { padding: 80px 32px; }
+  .cards-row { grid-template-columns: 1fr; gap: 16px; }
+  .role-inner { grid-template-columns: 1fr; gap: 48px; }
+  .days-panels { grid-template-columns: 1fr; }
+  .day-panel { border-right: none; border-bottom: 1px solid rgba(176,141,62,0.12); padding-bottom: 36px; margin-bottom: 8px; }
+  nav { padding: 0 24px 0 24px; }
+  .nav-links { gap: 20px; }
+}
+@media (max-width: 600px) {
+  #hero { padding: 0 0 0 28px; }
+  #what-i-see, #my-role, #ninety-days { padding: 64px 22px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Grain overlay -->
+<div id="grain"></div>
+
+<!-- Gold spine -->
+<div id="spine"></div>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+
+<!-- Three.js canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ============================
+     NAVIGATION
+     ============================ -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-brand">Bombay Musk</a>
+  <ul class="nav-links">
+    <li><a href="#what-i-see">What I See</a></li>
+    <li><a href="#my-role">My Role</a></li>
+    <li><a href="#ninety-days">90 Days</a></li>
+    <li><a href="#declaration">Let's Build</a></li>
+  </ul>
+</nav>
+
+<!-- ============================
+     SECTION 1 — HERO
+     ============================ -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="hero-label">Bombay Musk &nbsp;&middot;&nbsp; Chief of Staff</span>
+    <h1 class="hero-headline">I am not here<br>to apply.<br>I am here to build.</h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Vijay Satya Prakash &nbsp;&middot;&nbsp; June 2026</p>
+  </div>
+  <div class="scroll-indicator" style="position:fixed;bottom:38px;left:50%;transform:translateX(-50%);">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ============================
+     SECTION 2 — WHAT I SEE
+     ============================ -->
+<section id="what-i-see">
+  <div class="reveal">
+    <span class="section-label">What I See</span>
+    <h2 class="section-heading">Something rare is being built here.</h2>
+    <p class="section-body">Most fragrance brands in India are built on price architecture and distribution muscle. Bombay Musk is being built on something harder to manufacture and impossible to copy. A genuine point of view. A belief that Indian luxury deserves its own language. That is the kind of foundation that, when execution catches up to vision, produces a brand people feel something about.</p>
+  </div>
+
+  <div class="cards-row">
+    <div class="insight-card reveal" style="transition-delay:0.1s">
+      <span class="card-number">01</span>
+      <div class="card-divider"></div>
+      <h3 class="card-title">The trial barrier is the growth ceiling.</h3>
+      <p class="card-body">No one spends &#8377;2200 on a fragrance they have never smelled. A Discovery Set at &#8377;599 solves that. It converts at 25 to 30 percent to a full bottle within 45 days. Fastest unlock in the funnel. Compounds with every order.</p>
+    </div>
+    <div class="insight-card reveal" style="transition-delay:0.22s">
+      <span class="card-number">02</span>
+      <div class="card-divider"></div>
+      <h3 class="card-title">The real competition is aspiration, not accessibility.</h3>
+      <p class="card-body">Bella Vita owns accessible. The space between them and Byredo is unclaimed. One signature EDP at &#8377;4000 to &#8377;6000 repositions the entire brand. Not the bestseller. The public face.</p>
+    </div>
+    <div class="insight-card reveal" style="transition-delay:0.34s">
+      <span class="card-number">03</span>
+      <div class="card-divider"></div>
+      <h3 class="card-title">Retention is the most underpriced asset.</h3>
+      <p class="card-body">A three touch sequence on Day 3, Day 14, and Day 40 turns every first purchase into a relationship. &#8377;12 to &#8377;18 lakhs per month unlocked. One week to build. Zero new acquisition spend.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     SECTION 3 — MY ROLE
+     ============================ -->
+<section id="my-role">
+  <div class="role-inner">
+    <div class="reveal">
+      <span class="section-label">My Role</span>
+      <h2 class="section-heading">The founder's<br>second brain.</h2>
+    </div>
+
+    <div>
+      <div class="role-rows reveal" style="transition-delay:0.15s">
+        <div class="role-row">
+          <div class="role-bullet"></div>
+          <div>
+            <span class="role-row-title">Own the operating rhythm when you are travelling.</span>
+            <span class="role-row-desc">Nothing waits. Nothing slips. The company keeps moving at the same pace whether or not you are in the room.</span>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-bullet"></div>
+          <div>
+            <span class="role-row-title">Translate vision into weekly execution without losing either.</span>
+            <span class="role-row-desc">A strategy that cannot be acted on by Tuesday is not yet a strategy. I close that gap every week.</span>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-bullet"></div>
+          <div>
+            <span class="role-row-title">Bring decisions, not questions, when you are unreachable.</span>
+            <span class="role-row-desc">You have enough to think about. My job is to reduce what reaches you, not add to it.</span>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-bullet"></div>
+          <div>
+            <span class="role-row-title">Grow alongside the business and earn every responsibility.</span>
+            <span class="role-row-desc">I am not here for a title. I am here because I want to be proud of what this becomes.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pull-quote reveal" style="transition-delay:0.3s">
+        When you mentioned you travel often, I heard something specific. You are not looking for someone to assist you. You are looking for someone you trust enough to leave behind.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     SECTION 4 — 90 DAYS
+     ============================ -->
+<section id="ninety-days">
+  <div class="reveal">
+    <span class="section-label">The First 90 Days</span>
+    <h2 class="section-heading">Here is how I show up.</h2>
+  </div>
+
+  <div class="days-panels">
+    <div class="days-connector"></div>
+
+    <div class="day-panel reveal" style="transition-delay:0.1s">
+      <div class="day-dot"></div>
+      <span class="day-label">Days 1 to 30</span>
+      <h3 class="day-title">Learn everything.</h3>
+      <p class="day-body">Shadow every function. Map every bottleneck. Understand what the founder worries about at 11pm. Produce nothing public. Build the mental model.</p>
+    </div>
+
+    <div class="day-panel reveal" style="transition-delay:0.22s">
+      <div class="day-dot" style="left:50%;transform:translateX(-50%)"></div>
+      <span class="day-label">Days 31 to 60</span>
+      <h3 class="day-title">Take ownership.</h3>
+      <p class="day-body">Own one critical workstream completely. Run the weekly operating cadence. Be the person the team calls when the founder is in the air.</p>
+    </div>
+
+    <div class="day-panel reveal" style="transition-delay:0.34s">
+      <div class="day-dot" style="left:auto;right:32px"></div>
+      <span class="day-label">Days 61 to 90</span>
+      <h3 class="day-title">Compound.</h3>
+      <p class="day-body">Identify the three highest leverage unlocks nobody has had time to execute. Present a 6 month growth operating plan. Make the founder glad they did not wait longer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     SECTION 5 — DECLARATION
+     ============================ -->
+<section id="declaration">
+  <div class="decl-top-rule"></div>
+
+  <p class="decl-label reveal">A Note on Partnership</p>
+
+  <h2 class="decl-main reveal" style="transition-delay:0.1s">
+    I am looking forward<br>to working with<br>Bombay Musk.
+  </h2>
+
+  <p class="decl-sub reveal" style="transition-delay:0.2s">
+    Not as a candidate waiting to be chosen.<br>But as someone who has already decided.
+  </p>
+
+  <div class="decl-rule reveal" style="transition-delay:0.3s"></div>
+
+  <div class="reveal" style="transition-delay:0.4s">
+    <span class="contact-name">Vijay Satya Prakash</span>
+    <span class="contact-detail">reachingoutvijay@gmail.com</span>
+    <span class="contact-detail">+91 98667 78103</span>
+    <div class="sig-mark"></div>
+  </div>
+
+  <p class="footer-note reveal" style="transition-delay:0.5s">
+    Prepared with genuine intent &nbsp;&middot;&nbsp; Bombay Musk &nbsp;&middot;&nbsp; June 2026
+  </p>
+</section>
+
+<!-- ============================
+     THREE.JS
+     ============================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function() {
+  // Scene setup
+  const canvas  = document.getElementById('bg-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  camera.position.set(0, 0, 8);
+  camera.lookAt(0, 0, 0);
+
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Lights
+  const goldLight = new THREE.PointLight(0xD4A847, 2, 30);
+  goldLight.position.set(5, 5, 5);
+  scene.add(goldLight);
+
+  const warmLight = new THREE.PointLight(0xFFF5E0, 0.8, 25);
+  warmLight.position.set(-5, 3, 2);
+  scene.add(warmLight);
+
+  const amberLight = new THREE.PointLight(0x8B5E0A, 1.2, 20);
+  amberLight.position.set(0, -3, 4);
+  scene.add(amberLight);
+
+  const ambLight = new THREE.AmbientLight(0x1a1208, 0.6);
+  scene.add(ambLight);
+
+  // Gold material
+  function goldMat(opacity) {
+    return new THREE.MeshStandardMaterial({
+      color: 0xB08D3E,
+      metalness: 1.0,
+      roughness: 0.2,
+      transparent: opacity < 1,
+      opacity: opacity
+    });
+  }
+
+  // Build bottle group
+  function makeBottle(opacity) {
+    const group = new THREE.Group();
+
+    // Body
+    const body = new THREE.Mesh(
+      new THREE.BoxGeometry(0.9, 2.2, 0.55),
+      goldMat(opacity)
+    );
+    body.position.y = 0;
+    group.add(body);
+
+    // Shoulder (tapered) using CylinderGeometry approximation
+    const shoulder = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.28, 0.45, 0.5, 4, 1, false),
+      goldMat(opacity)
+    );
+    shoulder.rotation.y = Math.PI / 4;
+    shoulder.position.y = 1.35;
+    group.add(shoulder);
+
+    // Neck
+    const neck = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.13, 0.13, 0.55, 8),
+      goldMat(opacity)
+    );
+    neck.position.y = 1.88;
+    group.add(neck);
+
+    // Cap
+    const cap = new THREE.Mesh(
+      new THREE.BoxGeometry(0.38, 0.32, 0.38),
+      goldMat(opacity)
+    );
+    cap.position.y = 2.31;
+    group.add(cap);
+
+    // Wireframe edges
+    [body, shoulder, neck, cap].forEach(mesh => {
+      const edges = new THREE.EdgesGeometry(mesh.geometry);
+      const line  = new THREE.LineSegments(
+        edges,
+        new THREE.LineBasicMaterial({ color: 0xD4A847, transparent: true, opacity: opacity * 0.55 })
+      );
+      line.position.copy(mesh.position);
+      line.rotation.copy(mesh.rotation);
+      group.add(line);
+    });
+
+    return group;
+  }
+
+  const bottle1 = makeBottle(1);
+  bottle1.position.set(3.5, 0, 0);
+  scene.add(bottle1);
+
+  const bottle2 = makeBottle(0.18);
+  bottle2.position.set(-3.5, 0.5, -2);
+  bottle2.scale.setScalar(0.6);
+  scene.add(bottle2);
+
+  // Particles
+  const pCount = 120;
+  const pPositions = new Float32Array(pCount * 3);
+  for (let i = 0; i < pCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi   = Math.acos(2 * Math.random() - 1);
+    const r     = 6 + Math.random() * 6;
+    pPositions[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
+    pPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+    pPositions[i * 3 + 2] = r * Math.cos(phi);
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+  const pMat = new THREE.PointsMaterial({
+    color: 0xB08D3E,
+    size: 0.045,
+    transparent: true,
+    opacity: 0.55,
+    sizeAttenuation: true
+  });
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
+
+  // Mouse parallax
+  let mouseX = 0, mouseY = 0;
+  window.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth  - 0.5) * 2;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  // Animate
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    // Float + rotate main bottle
+    bottle1.position.y = Math.sin(t * 0.7) * 0.22;
+    bottle1.rotation.y += 0.003;
+
+    // Ghost bottle subtle movement
+    bottle2.position.y = 0.5 + Math.sin(t * 0.5 + 1.2) * 0.15;
+    bottle2.rotation.y += 0.0015;
+
+    // Particles drift upward
+    const pos = pGeo.attributes.position.array;
+    for (let i = 0; i < pCount; i++) {
+      pos[i * 3 + 1] += 0.005 + (i % 5) * 0.001;
+      if (pos[i * 3 + 1] > 10) pos[i * 3 + 1] = -10;
+    }
+    pGeo.attributes.position.needsUpdate = true;
+
+    // Mouse parallax
+    const px = mouseX * 0.0008, py = mouseY * 0.0008;
+    scene.rotation.y += (px - scene.rotation.y) * 0.05;
+    scene.rotation.x += (-py - scene.rotation.x) * 0.05;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+
+<!-- ============================
+     INTERACTIONS
+     ============================ -->
+<script>
+(function() {
+  // Nav scroll effect
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, .insight-card, button').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  // IntersectionObserver for reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
